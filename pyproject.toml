@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-watermark-remover"
+version = "0.1.0"
+description = "Remove text, annotation, and image watermarks from PDFs via content-stream editing (offline, no network/API)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "smolkai", email = "smolkai@users.noreply.github.com" }]
+keywords = ["pdf", "watermark", "remove", "pikepdf", "content-stream"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pikepdf>=8",
+    "pypdf>=4",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7",
+    "reportlab>=4",
+]
+
+[project.scripts]
+pdf-watermark-remover = "pdf_watermark_remover.cli:main"
+pdfwm = "pdf_watermark_remover.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/smolkapps/pdf-watermark-remover"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pdf_watermark_remover*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
